@@ -1,0 +1,25 @@
+{
+  "cliVersion": "5.229.0",
+  "generatorName": "fernapi/fern-rust-sdk",
+  "generatorVersion": "0.53.9",
+  "generatorConfig": {
+    "crateName": "dfs-sdk",
+    "preserveCrateNameHyphens": true,
+    "clientClassName": "DFSClient",
+    "packageLicense": "Apache-2.0",
+    "packageRepository": "https://github.com/fastspring-ddiestra/fastspring-rust-sdk",
+    "extraDependencies": {
+      "reqwest": {
+        "version": "0.12",
+        "features": [
+          "rustls-tls"
+        ]
+      }
+    }
+  },
+  "originGitCommit": "8103adf72236998802851051b646dcc3421583c2",
+  "originGitCommitIsDirty": false,
+  "invokedBy": "manual",
+  "requestedVersion": "0.0.0",
+  "sdkVersion": "0.0.0"
+}
