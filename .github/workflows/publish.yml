@@ -21,7 +21,6 @@ jobs:
   publish:
     if: github.event_name == 'release' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: crates-publish
     steps:
       - uses: actions/checkout@v5
         with:
@@ -70,6 +69,9 @@ jobs:
         run: |
           sed -i "0,/^version = /s/^version = .*/version = \"$VERSION\"/" Cargo.toml
           grep -Fx "version = \"$VERSION\"" Cargo.toml
+          # Keep existing Rust imports working under the personal registry name.
+          sed -i 's/^name = "dfs-sdk"$/name = "fs-ddiestra-dfs-sdk"/; s|https://docs.rs/dfs-sdk|https://docs.rs/fs-ddiestra-dfs-sdk|; /^\[lib\]$/a name = "dfs_sdk"' Cargo.toml
+          grep -Fx 'name = "fs-ddiestra-dfs-sdk"' Cargo.toml
           cargo package --allow-dirty
       - name: Upload to crates.io
         if: github.event_name == 'release' || !inputs.dry_run
